@@ -83,7 +83,42 @@ export default async function handler(req, res) {
   const { values, errors, ok } = validateContact(body);
   if (!ok) return res.status(422).json({ ok: false, errors });
 
-  const { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_PRIVATE_KEY } = process.env;
+  const subject = values.subject || `Portfolio message from ${values.name}`;
+
+  const {
+    RESEND_API_KEY,
+    CONTACT_TO_EMAIL,
+    CONTACT_FROM_EMAIL,
+    EMAILJS_SERVICE_ID,
+    EMAILJS_TEMPLATE_ID,
+    EMAILJS_PUBLIC_KEY,
+    EMAILJS_PRIVATE_KEY,
+  } = process.env;
+
+  if (RESEND_API_KEY && CONTACT_TO_EMAIL) {
+    try {
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${RESEND_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: CONTACT_FROM_EMAIL || 'Portfolio <onboarding@resend.dev>',
+          to: [CONTACT_TO_EMAIL],
+          reply_to: values.email,
+          subject,
+          text: `From: ${values.name} <${values.email}>\n\n${values.message}`,
+        }),
+      });
+      if (!response.ok) throw new Error(`Resend responded ${response.status}`);
+      return res.status(200).json({ ok: true });
+    } catch (err) {
+      console.error('contact send failed:', err.message);
+      return res.status(502).json({ ok: false, error: 'Could not send your message. Please email me directly.' });
+    }
+  }
+
   if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY || !EMAILJS_PRIVATE_KEY) {
     return res.status(503).json({ ok: false, error: 'The form is not set up yet. Please email me directly.' });
   }
@@ -101,7 +136,7 @@ export default async function handler(req, res) {
           from_name: values.name,
           from_email: values.email,
           reply_to: values.email,
-          subject: values.subject,
+          subject,
           message: values.message,
         },
       }),

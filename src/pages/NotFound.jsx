@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { site } from '../data/siteConfig';
 import { Link } from '../router';
+import { Button, Container } from '../components/ui';
 
 const NotFound = () => {
   useEffect(() => {
@@ -8,18 +10,32 @@ const NotFound = () => {
   }, []);
 
   return (
-    <section aria-labelledby="not-found-title" className="mx-auto max-w-4xl px-6 py-20 md:py-28">
-      <p className="text-[0.9375rem] text-muted">Error 404</p>
-      <h1 id="not-found-title" className="mt-3">Page not found</h1>
-      <p className="mt-4 max-w-[52ch] text-muted">
-        The link may be broken or the page may have moved. Try one of the pages below instead.
-      </p>
-      <ul className="mt-8 m-0 p-0 list-none flex flex-wrap gap-x-6 gap-y-2">
-        <li><Link to="/" className="inline-flex items-center min-h-[44px] font-semibold">Home</Link></li>
-        <li><Link to="/projects" className="inline-flex items-center min-h-[44px]">All projects</Link></li>
-        <li><Link to="/cv" className="inline-flex items-center min-h-[44px]">Printable CV</Link></li>
-        <li><Link to="/#contact" className="inline-flex items-center min-h-[44px]">Contact</Link></li>
-      </ul>
+    <section aria-labelledby="not-found-title" className="py-20 sm:py-28">
+      <Container>
+        <p className="font-mono text-[14px] text-muted">404</p>
+        <h1 id="not-found-title" className="mt-3">
+          Page not found
+        </h1>
+        <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.6] text-muted">
+          The link may be broken or the page may have moved.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Button to="/" variant="primary" size="md">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Back to home</span>
+          </Button>
+          <Button to="/work" variant="secondary" size="md">
+            Selected Work
+          </Button>
+          <Link
+            to="/cv"
+            className="inline-flex min-h-[44px] items-center px-2 text-[14px] font-medium text-muted no-underline hover:text-fg"
+          >
+            Printable CV
+          </Link>
+        </div>
+      </Container>
     </section>
   );
 };

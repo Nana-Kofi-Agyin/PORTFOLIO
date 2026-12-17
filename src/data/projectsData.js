@@ -13,10 +13,12 @@ const raw = [
   {
     slug: 'sanich-farms',
     title: 'Sanich Farms online store',
-    summary: 'A full stack MERN store with payments and an admin dashboard.',
-    role: 'Frontend Developer & Sprint Coordinator',
-    timeline: 'May – Aug 2025',
+    summary: 'Full-stack e-commerce storefront with online payments and an admin dashboard.',
+    role: 'Frontend Developer and Sprint Coordinator',
+    timeline: 'May to Aug 2025',
     stack: ['React', 'Redux', 'Node.js', 'Express', 'MongoDB'],
+    stackWhy:
+      '[PLACEHOLDER: 2 to 3 sentences explaining why you chose React, Redux, Node.js, Express, and MongoDB for this store]',
     problem: '[PLACEHOLDER: 2 to 3 sentences. Who is the store for and what was not working before?]',
     built:
       'Architected the React storefront UI, integrated it with the backend API, and coordinated sprint planning, requirement analysis, backlog management, and documentation.',
@@ -47,7 +49,9 @@ const raw = [
     ],
     diagram: 'mern',
     live: 'https://sanich-farms.vercel.app/',
-    github: 'https://github.com/Sprint-Force/Sanich-Farms.git',
+    // Repo currently returns 404 (private or renamed). Restore URL once public:
+    // github: 'https://github.com/Sprint-Force/Sanich-Farms',
+    github: '',
   },
 
   // Hidden until each has a real screenshot and a live link.
@@ -85,10 +89,10 @@ const raw = [
   },
   {
     slug: 'learning-management-system',
-    title: 'Learning Management System',
-    stack: ['JavaScript'],
+    title: 'MOOC Learning Platform',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS'],
     screenshots: [],
-    live: '',
+    live: 'https://learning-management-system-n6zc.vercel.app/',
     github: 'https://github.com/Nana-Kofi-Agyin/Learning-Management-System',
   },
   {
@@ -148,9 +152,13 @@ const isPublished = (p) => p.screenshots.length > 0 && Boolean(p.live);
 export const publishedProjects = projects.filter(isPublished);
 export const hiddenProjects = projects.filter((p) => !isPublished(p));
 
-// Home page shows at most three, in the order listed above.
-export const featuredProjects = publishedProjects.slice(0, 3);
+// Home page shows at most four, in the order listed above.
+export const featuredProjects = publishedProjects.slice(0, 4);
 
 export const getProject = (slug) => publishedProjects.find((p) => p.slug === slug);
 
-export const allStacks = [...new Set(publishedProjects.flatMap((p) => p.stack))].sort();
+export const shippedStack = [
+  { group: 'Frontend', items: ['React', 'Redux', 'Tailwind CSS'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'MongoDB'] },
+  { group: 'Tools', items: ['Git', 'Vercel'] },
+];

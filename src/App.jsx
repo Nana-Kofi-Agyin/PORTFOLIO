@@ -10,14 +10,14 @@ import Cv from './pages/Cv';
 import NotFound from './pages/NotFound';
 import { useLocation } from './routerHooks';
 
-const HOME_TITLE = 'Nana Kofi Agyin | Full-stack developer in Accra';
+const HOME_TITLE = 'Nana Kofi Agyin | Full-Stack Software Engineer';
 
 function Page({ path }) {
   const clean = path.replace(/\/+$/, '') || '/';
   if (clean === '/') return <Home />;
-  if (clean === '/projects') return <AllProjects />;
+  if (clean === '/projects' || clean === '/work') return <AllProjects />;
   if (clean === '/cv') return <Cv />;
-  const m = clean.match(/^\/projects\/([\w-]+)$/);
+  const m = clean.match(/^\/(?:work|projects)\/([\w-]+)$/);
   if (m) return <CaseStudy slug={m[1]} />;
   return <NotFound />;
 }

@@ -1,28 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 import { site, isPlaceholder } from '../../data/siteConfig';
 import { validateContact, LIMITS } from '../../lib/contactValidation';
+import SocialLinks from '../SocialLinks';
 import Val from '../Val';
+import { Button, Section } from '../ui';
 
 const baseField =
-  'block w-full min-h-[44px] px-3 py-2 rounded-md bg-transparent border text-fg';
+  'block w-full min-h-[44px] rounded-[var(--radius-md)] border bg-bg px-3 py-2 text-[15px] text-fg ' +
+  'placeholder:text-subtle focus-visible:outline-2 focus-visible:outline-offset-[2px] focus-visible:outline-accent';
 
 const Field = ({ id, label, error, children }) => (
   <div>
-    <label htmlFor={id} className="block mb-1 text-[0.9375rem] text-muted">
+    <label htmlFor={id} className="mb-1.5 block text-[14px] font-medium text-fg">
       {label}
     </label>
     {children}
     {error && (
-      <p id={`${id}-error`} role="alert" className="mt-1 text-[0.875rem] text-danger">
+      <p id={`${id}-error`} role="alert" className="mt-1.5 text-[14px] text-danger">
         {error}
       </p>
     )}
   </div>
 );
 
-const ContactForm = () => {
+const CompactContactForm = () => {
   const openedAt = useRef(0);
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '', website: '' });
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' });
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -78,15 +82,19 @@ const ContactForm = () => {
       }
 
       if (!res.ok) {
-        setSubmitError(data.error || 'Could not send your message. Please email me directly.');
+        setSubmitError(
+          data.error || `Could not send your message. Email me directly at ${site.email}.`
+        );
         return;
       }
 
-      setForm({ name: '', email: '', subject: '', message: '', website: '' });
+      setForm({ name: '', email: '', message: '', website: '' });
       setErrors({});
       setSent(true);
     } catch {
-      setSubmitError('Could not reach the server. Please email me directly.');
+      setSubmitError(
+        `Could not reach the server. Check your connection or email ${site.email}.`
+      );
     } finally {
       setSending(false);
     }
@@ -97,28 +105,28 @@ const ContactForm = () => {
       <div
         role="status"
         aria-live="polite"
-        className="mt-6 max-w-[34rem] p-5 rounded-md border border-accent bg-surface space-y-3"
+        className="space-y-4 rounded-[var(--radius-lg)] border border-accent bg-surface p-6"
       >
-        <p className="font-semibold">Message sent.</p>
-        <p className="text-muted text-[0.9375rem]">
-          Thanks for reaching out. Response time: <Val v={site.responseTime} />.
+        <p className="font-semibold text-fg">Message sent.</p>
+        <p className="text-[14px] text-muted">
+          I usually reply <Val v={site.responseTime} />.
         </p>
-        <button
-          type="button"
+        <Button
+          variant="secondary"
+          size="md"
           onClick={() => {
             openedAt.current = Date.now();
             setSent(false);
           }}
-          className="min-h-[44px] px-4 rounded-md border border-line cursor-pointer hover:border-accent"
         >
           Send another message
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5 max-w-[34rem]">
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <Field id="contact-name" label="Name" error={errors.name}>
         <input
           id="contact-name"
@@ -131,7 +139,7 @@ const ContactForm = () => {
           aria-describedby={errors.name ? 'contact-name-error' : undefined}
           value={form.name}
           onChange={handleChange}
-          className={`${baseField} ${errors.name ? 'border-danger' : 'border-line'}`}
+          className={`${baseField} ${errors.name ? 'border-danger' : 'border-border-strong'}`}
         />
       </Field>
 
@@ -147,22 +155,7 @@ const ContactForm = () => {
           aria-describedby={errors.email ? 'contact-email-error' : undefined}
           value={form.email}
           onChange={handleChange}
-          className={`${baseField} ${errors.email ? 'border-danger' : 'border-line'}`}
-        />
-      </Field>
-
-      <Field id="contact-subject" label="Subject" error={errors.subject}>
-        <input
-          id="contact-subject"
-          name="subject"
-          type="text"
-          required
-          maxLength={LIMITS.subject}
-          aria-invalid={Boolean(errors.subject)}
-          aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-          value={form.subject}
-          onChange={handleChange}
-          className={`${baseField} ${errors.subject ? 'border-danger' : 'border-line'}`}
+          className={`${baseField} ${errors.email ? 'border-danger' : 'border-border-strong'}`}
         />
       </Field>
 
@@ -170,14 +163,14 @@ const ContactForm = () => {
         <textarea
           id="contact-message"
           name="message"
-          rows="6"
+          rows="4"
           required
           maxLength={LIMITS.message}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
           value={form.message}
           onChange={handleChange}
-          className={`${baseField} resize-y ${errors.message ? 'border-danger' : 'border-line'}`}
+          className={`${baseField} resize-y ${errors.message ? 'border-danger' : 'border-border-strong'}`}
         />
       </Field>
 
@@ -195,16 +188,12 @@ const ContactForm = () => {
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={sending}
-        className="min-h-[44px] px-5 rounded-md bg-accent text-on-accent font-semibold cursor-pointer hover:opacity-90 disabled:opacity-60"
-      >
+      <Button type="submit" variant="primary" size="md" disabled={sending}>
         {sending ? 'Sending...' : 'Send message'}
-      </button>
+      </Button>
 
       {submitError && (
-        <p role="alert" aria-live="assertive" className="text-danger text-[0.9375rem]">
+        <p role="alert" aria-live="assertive" className="text-[14px] text-danger">
           {submitError}
         </p>
       )}
@@ -212,36 +201,79 @@ const ContactForm = () => {
   );
 };
 
-const Contact = () => (
-  <section id="contact" aria-labelledby="contact-title" className="border-t border-line">
-    <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
-      <h2 id="contact-title">Contact</h2>
+const Contact = () => {
+  const [copied, setCopied] = useState(false);
 
-      <dl className="mt-6 m-0 max-w-[65ch] border-b border-line">
-        <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-6 py-3 border-t border-line">
-          <dt className="text-muted text-[0.9375rem]">Direct email</dt>
-          <dd className="m-0">
-            {isPlaceholder(site.email) ? (
-              <Val v={site.email} />
-            ) : (
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-            )}
-          </dd>
-        </div>
-        <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-6 py-3 border-t border-line">
-          <dt className="text-muted text-[0.9375rem]">Response time</dt>
-          <dd className="m-0"><Val v={site.responseTime} /></dd>
-        </div>
-        <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-6 py-3 border-t border-line">
-          <dt className="text-muted text-[0.9375rem]">Location</dt>
-          <dd className="m-0">{site.location}</dd>
-        </div>
-      </dl>
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
 
-      <h3 className="mt-12 text-[1.25rem]">Send a message</h3>
-      <ContactForm />
-    </div>
-  </section>
-);
+  return (
+    <Section
+      id="contact"
+      eyebrow="Contact"
+      title="Get in touch"
+      description="Email me directly or send a short note if you are hiring for a remote full-stack role or want to discuss a project."
+    >
+      <div className="grid gap-12 md:grid-cols-12 md:gap-12">
+        <div className="md:col-span-6">
+          <dl className="m-0 border-b border-border">
+            <div className="grid gap-1 border-t border-border py-4 sm:grid-cols-[8rem_1fr] sm:gap-4">
+              <dt className="font-mono text-[13px] text-muted">Email</dt>
+              <dd className="m-0 flex flex-wrap items-center gap-3 text-[15px]">
+                {isPlaceholder(site.email) ? (
+                  <Val v={site.email} />
+                ) : (
+                  <>
+                    <a href={`mailto:${site.email}`}>{site.email}</a>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-border px-2.5 font-mono text-[12px] text-muted hover:border-border-strong hover:text-fg cursor-pointer"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Copy email</span>
+                        </>
+                      )}
+                    </button>
+                  </>
+                )}
+              </dd>
+            </div>
+            <div className="grid gap-1 border-t border-border py-4 sm:grid-cols-[8rem_1fr] sm:gap-4">
+              <dt className="font-mono text-[13px] text-muted">Location</dt>
+              <dd className="m-0 text-[15px]">{site.location}</dd>
+            </div>
+            <div className="grid gap-1 border-t border-border py-4 sm:grid-cols-[8rem_1fr] sm:gap-4">
+              <dt className="font-mono text-[13px] text-muted">Reply time</dt>
+              <dd className="m-0 text-[15px]">
+                <Val v={site.responseTime} />
+              </dd>
+            </div>
+          </dl>
+
+          <SocialLinks className="mt-6" />
+        </div>
+
+        <div className="md:col-span-6">
+          <CompactContactForm />
+        </div>
+      </div>
+    </Section>
+  );
+};
 
 export default Contact;

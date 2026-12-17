@@ -39,15 +39,20 @@ export const collaboration = [
   },
 ];
 
+export const hasCollaborationContent = collaboration.some(
+  (item) => isFilled(item.title) && isFilled(item.note) && isFilled(item.href)
+);
+
 export const now = {
   quarter: 'Q4 2026',
-  updated: 'November 2026',
+  updated: 'December 2026',
   building: [
-    'Scalable web apps, APIs, and AI-assisted tools',
+    'MOOC Learning Platform with Next.js, TypeScript, and Supabase',
+    'Case studies and test coverage for my public GitHub repositories',
   ],
   learning: [
-    'AI agents',
-    'Kubernetes',
+    'Automated testing (Vitest and Playwright)',
+    'Container orchestration with Docker and Kubernetes',
   ],
 };
 

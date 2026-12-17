@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace example.com with your real production domain.
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://nana-kofi-agyin.vercel.app/sitemap.xml

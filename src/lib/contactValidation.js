@@ -23,10 +23,10 @@ export function validateContact(values) {
   else if (v.email.length > LIMITS.email || !EMAIL.test(v.email) || LINE_BREAK.test(v.email))
     errors.email = 'Enter an email address like name@example.com.';
 
-  if (!v.subject) errors.subject = 'Add a short subject.';
-  else if (v.subject.length < 3) errors.subject = 'Use at least 3 characters.';
-  else if (v.subject.length > LIMITS.subject) errors.subject = `Use ${LIMITS.subject} characters or fewer.`;
-  else if (LINE_BREAK.test(v.subject)) errors.subject = 'Remove the line break.';
+  if (v.subject) {
+    if (v.subject.length > LIMITS.subject) errors.subject = `Use ${LIMITS.subject} characters or fewer.`;
+    else if (LINE_BREAK.test(v.subject)) errors.subject = 'Remove the line break.';
+  }
 
   if (!v.message) errors.message = 'Write a message.';
   else if (v.message.length < LIMITS.messageMin)

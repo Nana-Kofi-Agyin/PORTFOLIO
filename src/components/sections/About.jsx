@@ -1,58 +1,80 @@
 import { site } from '../../data/siteConfig';
 import { publishedProjects } from '../../data/projectsData';
 import { Link } from '../../router';
-import Val from '../Val';
+import { Section } from '../ui';
 
-const timeline = [
-  { when: '2024', what: 'Started BSc in Computer Science at the University of Ghana, Legon.' },
+const EXPERIENCE = [
   {
-    when: '2025',
-    what: 'Built the Sanich Farms e-commerce platform and completed an IT internship at the Food and Drugs Authority.',
+    role: 'IT Intern',
+    org: 'Food and Drugs Authority',
+    dates: 'Oct 2025 to Nov 2025',
+    summary:
+      'Mapped physical and logical network connections, handled hardware and software troubleshooting across directorates, and digitized paper workflows.',
   },
   {
-    when: '2026',
-    what: 'Building full-stack web apps and APIs, and exploring AI agents and Kubernetes.',
+    role: 'Frontend Developer and Sprint Coordinator',
+    org: 'Sanich Farms',
+    dates: 'May 2025 to Aug 2025',
+    summary:
+      'Built the React storefront, integrated it with the Node.js and MongoDB API, and ran sprint planning and backlog delivery.',
+  },
+  {
+    role: 'BSc Computer Science',
+    org: 'University of Ghana, Legon',
+    dates: 'Jan 2024 to Present',
+    summary:
+      'Coursework in algorithms, data structures, databases, and systems programming.',
   },
 ];
 
 const sanich = publishedProjects.find((p) => p.slug === 'sanich-farms');
 
 const About = () => (
-  <section id="about" aria-labelledby="about-title" className="border-t border-line">
-    <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
-      <h2 id="about-title">About</h2>
-
-      <div className="mt-8 max-w-[65ch] space-y-4">
+  <Section id="about" eyebrow="Background" title="About">
+    <div className="grid gap-12 md:grid-cols-12 md:gap-12">
+      <div className="space-y-4 text-[16px] leading-[1.6] text-fg md:col-span-6">
         <p>
-          I am a full-stack developer in {site.location}. I built the{' '}
+          I am {site.name}, a full-stack software engineer in Accra, Ghana. I study Computer
+          Science at the University of Ghana and work with TypeScript, React, Next.js, Node.js,
+          Python, and PostgreSQL.
+        </p>
+        <p>
+          In 2025, I built the React storefront and API integration for the{' '}
           {sanich ? (
-            <Link to={`/projects/${sanich.slug}`}>Sanich Farms online store</Link>
+            <Link to={`/work/${sanich.slug}`}>Sanich Farms online store</Link>
           ) : (
             'Sanich Farms online store'
           )}{' '}
-          with React, Node.js and MongoDB.
+          using React, Redux, Node.js, Express, and MongoDB. That same year, I completed an IT
+          internship at the Food and Drugs Authority, digitizing paper workflows and troubleshooting
+          systems across directorates.
         </p>
         <p>
-          <Val v="[PLACEHOLDER: one specific thing you learned while building it]" />
-        </p>
-        <p>
-          I am looking for remote roles, international teams, and open-source collaboration.
-        </p>
-        <p>
-          <Val v={site.experience} />
+          I am looking for remote full-stack engineering roles and open-source collaboration,
+          working in GMT with international teams.
         </p>
       </div>
 
-      <ol className="mt-12 m-0 p-0 list-none max-w-[65ch] border-b border-line" aria-label="My path">
-        {timeline.map((t, i) => (
-          <li key={i} className="grid sm:grid-cols-[8rem_1fr] gap-1 sm:gap-6 py-3 border-t border-line">
-            <span className="text-muted text-[0.9375rem]"><Val v={t.when} /></span>
-            <span><Val v={t.what} /></span>
-          </li>
-        ))}
-      </ol>
+      <div className="md:col-span-6">
+        <h3 className="font-mono text-[14px] font-normal tracking-[0.04em] text-muted">
+          Experience
+        </h3>
+
+        <ol className="mt-4 m-0 list-none border-b border-border p-0">
+          {EXPERIENCE.map((item) => (
+            <li key={`${item.role}-${item.org}`} className="border-t border-border py-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <p className="text-[16px] font-semibold text-fg">{item.role}</p>
+                <span className="font-mono text-[13px] text-muted">{item.dates}</span>
+              </div>
+              <p className="mt-0.5 text-[14px] text-muted">{item.org}</p>
+              <p className="mt-2 text-[14px] leading-[1.6] text-muted">{item.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
-  </section>
+  </Section>
 );
 
 export default About;

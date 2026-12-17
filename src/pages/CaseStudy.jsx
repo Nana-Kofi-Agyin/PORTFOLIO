@@ -1,20 +1,25 @@
 import { useEffect } from 'react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { siGithub } from 'simple-icons';
 import { getProject } from '../data/projectsData';
 import { Link } from '../router';
 import { MernDiagram } from '../components/Diagrams';
 import Val from '../components/Val';
+import { BrandIcon, Container, Tag } from '../components/ui';
 
-const Section = ({ id, title, children }) => (
-  <section aria-labelledby={id} className="mt-14 max-w-[65ch]">
-    <h2 id={id}>{title}</h2>
-    <div className="mt-4 space-y-4">{children}</div>
+const CaseSection = ({ id, title, children }) => (
+  <section aria-labelledby={id} className="mt-12 border-t border-border pt-10 max-w-3xl">
+    <h2 id={id} className="text-[24px] leading-[1.25] tracking-[-0.02em]">
+      {title}
+    </h2>
+    <div className="mt-4 space-y-4 text-[16px] leading-[1.6] text-fg">{children}</div>
   </section>
 );
 
-const Row = ({ label, children }) => (
-  <div className="grid sm:grid-cols-[8rem_1fr] gap-1 sm:gap-6 py-3 border-t border-line">
-    <dt className="text-muted text-[0.9375rem]">{label}</dt>
-    <dd className="m-0">{children}</dd>
+const MetaRow = ({ label, children }) => (
+  <div className="grid gap-1 border-t border-border py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
+    <dt className="font-mono text-[13px] text-muted">{label}</dt>
+    <dd className="m-0 text-[15px] text-fg">{children}</dd>
   </div>
 );
 
@@ -22,126 +27,193 @@ const CaseStudy = ({ slug }) => {
   const p = getProject(slug);
 
   useEffect(() => {
-    document.title = p ? `${p.title} case study | Nana Kofi Agyin` : 'Project not found | Nana Kofi Agyin';
+    document.title = p
+      ? `${p.title} | Case study | Nana Kofi Agyin`
+      : 'Project not found | Nana Kofi Agyin';
   }, [p]);
 
   if (!p) {
     return (
-      <div className="mx-auto max-w-4xl px-6 py-20">
+      <Container className="py-20">
         <h1>Project not found</h1>
-        <p className="mt-4"><Link to="/projects">See all projects</Link></p>
-      </div>
+        <p className="mt-4 text-muted">
+          This case study does not exist or is not published yet.
+        </p>
+        <p className="mt-6">
+          <Link to="/#work" className="inline-flex items-center gap-1.5 text-[14px] font-medium">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Back to Selected Work</span>
+          </Link>
+        </p>
+      </Container>
     );
   }
 
-  const [lead, ...rest] = p.screenshots;
-
   return (
-    <article className="mx-auto max-w-4xl px-6 py-12 md:py-20">
-      <p><Link to="/projects">All projects</Link></p>
-      <h1 className="mt-6 max-w-[20ch]">{p.title}</h1>
-      <p className="mt-4 text-[1.25rem] text-muted max-w-[48ch]">{p.summary}</p>
-
-      <dl className="mt-10 m-0 border-b border-line">
-        <Row label="My role"><Val v={p.role} /></Row>
-        <Row label="Timeline"><Val v={p.timeline} /></Row>
-        <Row label="Stack">{p.stack.join(', ')}</Row>
-        <Row label="Links">
-          <span className="flex flex-wrap gap-x-6 gap-y-1">
-            <a href={p.live} target="_blank" rel="noopener noreferrer">
-              Live site<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a href={p.github} target="_blank" rel="noopener noreferrer">
-              GitHub<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </span>
-        </Row>
-      </dl>
-
-      <figure className="mt-10 m-0">
-        <img
-          src={lead.src}
-          alt={lead.alt}
-          width={lead.width}
-          height={lead.height}
-          sizes="(max-width: 896px) 100vw, 848px"
-          decoding="async"
-          className="w-full h-auto rounded-md border border-line"
-        />
-        {lead.caption && <figcaption className="mt-2 text-[0.9375rem] text-muted">{lead.caption}</figcaption>}
-      </figure>
-
-      {rest.length > 0 && (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          {rest.map((s) => (
-            <figure key={s.src} className="m-0">
-              <img
-                src={s.src}
-                alt={s.alt}
-                width={s.width}
-                height={s.height}
-                sizes="(max-width: 640px) 100vw, 412px"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto rounded-md border border-line"
-              />
-              {s.caption && <figcaption className="mt-2 text-[0.9375rem] text-muted">{s.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
-      )}
-      {p.screenshots.length < 2 && (
-        <p className="mt-4 text-[0.9375rem]">
-          <Val v="[PLACEHOLDER: add 1 to 3 more real screenshots]" />
+    <article className="py-12 sm:py-20">
+      <Container>
+        <p>
+          <Link
+            to="/#work"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] text-muted no-underline hover:text-fg"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Back to Selected Work</span>
+          </Link>
         </p>
-      )}
 
-      <Section id="problem" title="The problem">
-        <p><Val v={p.problem} /></p>
-      </Section>
+        <header className="mt-6 max-w-3xl">
+          <p className="font-mono text-[13px] text-muted">{p.timeline}</p>
+          <h1 className="mt-2">{p.title}</h1>
+          <p className="mt-4 text-[20px] leading-[1.5] text-muted">{p.summary}</p>
+        </header>
 
-      <Section id="built" title="What I built">
-        <p><Val v={p.built} /></p>
-      </Section>
+        <dl className="mt-10 m-0 max-w-3xl border-b border-border">
+          <MetaRow label="My role">
+            <Val v={p.role} />
+          </MetaRow>
+          <MetaRow label="Stack">
+            <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+              {p.stack.map((tech) => (
+                <li key={tech}>
+                  <Tag tone="muted">{tech}</Tag>
+                </li>
+              ))}
+            </ul>
+          </MetaRow>
+          <MetaRow label="Links">
+            <span className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-medium">
+              {p.live && (
+                <a
+                  href={p.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 no-underline hover:text-accent"
+                >
+                  <span>Live</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+              {p.github && (
+                <a
+                  href={p.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 no-underline hover:text-accent"
+                >
+                  <BrandIcon icon={siGithub} size={15} />
+                  <span>Code</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+            </span>
+          </MetaRow>
+        </dl>
 
-      <Section id="decisions" title="Decisions and trade-offs">
-        <ul className="m-0 p-0 list-none space-y-5">
-          {p.decisions.map((d, i) => (
-            <li key={i}>
-              <h3 className="text-[1.0625rem] font-sans font-semibold"><Val v={d.decision} /></h3>
-              <p className="mt-1"><span className="text-muted">Trade-off: </span><Val v={d.tradeoff} /></p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+        <CaseSection id="problem" title="Problem">
+          <p>
+            <Val v={p.problem} />
+          </p>
+        </CaseSection>
 
-      {p.debuggingStory && (
-        <Section id="debugging" title="A bug I had to diagnose">
-          <p><Val v={p.debuggingStory} /></p>
-        </Section>
-      )}
+        <CaseSection id="role" title="My role">
+          <p>
+            <Val v={p.built} />
+          </p>
+        </CaseSection>
 
-      {p.notBuilt && (
-        <Section id="not-built" title="What I decided not to build">
-          <p><Val v={p.notBuilt} /></p>
-        </Section>
-      )}
+        <CaseSection id="stack-why" title="Stack and why">
+          <p>
+            <Val v={p.stackWhy || p.stack.join(', ')} />
+          </p>
+          {p.diagram === 'mern' && (
+            <figure className="mt-6 m-0">
+              <MernDiagram />
+              <figcaption className="mt-2 font-mono text-[13px] text-muted">
+                <Val v="[PLACEHOLDER: confirm this diagram matches the real architecture, then remove this note]" />
+              </figcaption>
+            </figure>
+          )}
+        </CaseSection>
 
-      {p.diagram === 'mern' && (
-        <section aria-labelledby="architecture" className="mt-14 max-w-[40rem]">
-          <h2 id="architecture">Architecture</h2>
-          <figure className="mt-4 m-0">
-            <MernDiagram />
-            <figcaption className="mt-2 text-[0.9375rem] text-muted">
-              <Val v="[PLACEHOLDER: confirm this diagram matches the real architecture, then remove this note]" />
-            </figcaption>
-          </figure>
+        <CaseSection id="decisions" title="Key technical decisions">
+          <ul className="m-0 list-none space-y-6 p-0">
+            {p.decisions.map((d, i) => (
+              <li
+                key={i}
+                className="rounded-[var(--radius-md)] border border-border bg-surface p-5"
+              >
+                <h3 className="text-[16px] font-semibold text-fg">
+                  <Val v={d.decision} />
+                </h3>
+                <p className="mt-2 text-[15px] text-muted">
+                  <span className="font-mono text-[13px] text-fg">Trade-off: </span>
+                  <Val v={d.tradeoff} />
+                </p>
+              </li>
+            ))}
+          </ul>
+        </CaseSection>
+
+        <CaseSection id="result" title="Result or what I learned">
+          <p>
+            <Val v={p.outcome} />
+          </p>
+          {p.debuggingStory && (
+            <p className="text-muted">
+              <span className="font-mono text-[13px] text-fg">Debugging note: </span>
+              <Val v={p.debuggingStory} />
+            </p>
+          )}
+        </CaseSection>
+
+        <section
+          aria-labelledby="gallery-heading"
+          className="mt-12 border-t border-border pt-10"
+        >
+          <h2
+            id="gallery-heading"
+            className="text-[24px] leading-[1.25] tracking-[-0.02em]"
+          >
+            Screenshot gallery
+          </h2>
+
+          <div
+            className={`mt-6 grid gap-6 ${
+              p.screenshots.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl grid-cols-1'
+            }`}
+          >
+            {p.screenshots.map((shot, idx) => (
+              <figure
+                key={shot.src}
+                className="m-0 overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface"
+              >
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+                {shot.caption && (
+                  <figcaption className="border-t border-border bg-bg px-4 py-3 font-mono text-[13px] text-muted">
+                    {shot.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+
+          {p.screenshots.length < 2 && (
+            <p className="mt-4 text-[14px]">
+              <Val v="[PLACEHOLDER: add 1 to 3 more real screenshots]" />
+            </p>
+          )}
         </section>
-      )}
-
-      <Section id="outcome" title="Outcome and what I learned">
-        <p><Val v={p.outcome} /></p>
-      </Section>
+      </Container>
     </article>
   );
 };

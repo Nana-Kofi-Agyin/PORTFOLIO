@@ -1,67 +1,11 @@
 @import "tailwindcss";
-
-/* ---------- Colour tokens ----------
-   Neutral warm base with one accent (deep teal).
-   Contrast (WCAG AA, body text needs 4.5:1):
-   light  fg #1c1b19 on #faf9f6  ~16:1   muted #57534e ~7.3:1   accent #0b6b5d ~6:1
-   dark   fg #ecebe7 on #141413  ~15:1   muted #b0aca4 ~8.4:1   accent #4fc3a8 ~9:1
-*/
-:root {
-  color-scheme: light;
-  --bg: #faf9f6;
-  --surface: #f1efe9;
-  --fg: #1c1b19;
-  --muted: #57534e;
-  --line: #d6d2c9;
-  --accent: #0b6b5d;
-  --on-accent: #ffffff;
-  --danger: #b42318;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #141413;
-    --surface: #1d1c1a;
-    --fg: #ecebe7;
-    --muted: #b0aca4;
-    --line: #3a3835;
-    --accent: #4fc3a8;
-    --on-accent: #0d1a17;
-    --danger: #ffb4a9;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #141413;
-  --surface: #1d1c1a;
-  --fg: #ecebe7;
-  --muted: #b0aca4;
-  --line: #3a3835;
-  --accent: #4fc3a8;
-  --on-accent: #0d1a17;
-  --danger: #ffb4a9;
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-danger: var(--danger);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-}
+@import "./styles/tokens.css";
 
 /* ---------- Base ---------- */
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 1.5rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -70,44 +14,47 @@
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    /* 17px */
-    line-height: 1.65;
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
     overflow-x: clip;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    color: var(--fg);
     margin: 0;
   }
 
-  /* Type scale: 14 / 17 / 20 / 28 / 32-56 */
+  /* Clear type scale: 14 / 16 / 20 / 32 / 56px */
   h1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.25rem, 5vw, var(--text-2xl));
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
   }
 
   h2 {
-    font-size: 1.75rem;
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-heading);
   }
 
   h3 {
-    font-size: 1.375rem;
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+    letter-spacing: var(--tracking-subhead);
   }
 
   h4 {
-    font-size: 1.0625rem;
-    font-family: var(--font-sans);
-    font-weight: 600;
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
     letter-spacing: 0;
   }
 
@@ -119,7 +66,7 @@
     color: inherit;
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
+    text-underline-offset: 0.22em;
   }
 
   a:hover {
@@ -130,7 +77,9 @@
   button,
   input,
   textarea {
-    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
   }
 }
 
@@ -149,10 +98,12 @@
   left: 1rem;
   top: -5rem;
   z-index: 50;
-  padding: 0.6rem 1rem;
+  padding: 0.5rem 1rem;
   background: var(--fg);
   color: var(--bg);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  text-decoration: none;
 }
 
 .skip-link:focus {
@@ -194,6 +145,7 @@
     --surface: #ffffff;
     --fg: #111111;
     --muted: #444444;
+    --border: #cccccc;
     --line: #cccccc;
     --accent: #111111;
     --on-accent: #ffffff;
