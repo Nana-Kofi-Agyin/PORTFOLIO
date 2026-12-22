@@ -8,9 +8,6 @@ export type ContainerProps<T extends ContainerElement = 'div'> = {
   children: ReactNode;
 } & Omit<ComponentPropsWithoutRef<T>, 'as' | 'className' | 'children'>;
 
-/**
- * Single 1100px max-width layout container aligned to the 8px spacing grid.
- */
 export function Container<T extends ContainerElement = 'div'>({
   as,
   className = '',

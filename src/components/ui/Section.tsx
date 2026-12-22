@@ -2,65 +2,48 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { Container } from './Container';
 
 export interface SectionProps extends Omit<ComponentPropsWithoutRef<'section'>, 'title'> {
-  /** Small monospace label rendered above the heading */
-  eyebrow?: string;
-  /** Section heading text */
-  title?: string;
-  /** Heading level to preserve semantic document outline */
+  /** Optional small monospace label above the heading */
+  kicker?: string;
+  /** Section heading */
+  heading?: string;
+  /** Heading level to preserve semantic outline */
   headingAs?: 'h1' | 'h2' | 'h3';
-  /** Optional concise lead copy under the heading */
+  /** Optional short lead text under the heading */
   description?: string;
-  /** Render a thin 1px top divider between sections */
+  /** Render a thin 1px top border between sections */
   divider?: boolean;
-  /** Vertical spacing density on the 8px grid */
-  spacing?: 'compact' | 'default' | 'spacious';
-  /** Wrap children in the standard 1100px Container (default: true) */
+  /** Wrap content in the 1100px Container (default: true) */
   contained?: boolean;
   children: ReactNode;
 }
 
-const SPACING_CLASSES: Record<NonNullable<SectionProps['spacing']>, string> = {
-  compact: 'py-12 sm:py-16',
-  default: 'py-16 sm:py-24',
-  spacious: 'py-24 sm:py-32',
-};
-
-/**
- * Semantic section primitive with generous whitespace, optional 1px hairline
- * divider, and accessible heading linkage via aria-labelledby.
- */
 export function Section({
   id,
-  eyebrow,
-  title,
+  kicker,
+  heading,
   headingAs = 'h2',
   description,
   divider = true,
-  spacing = 'default',
   contained = true,
   className = '',
   children,
   ...rest
 }: SectionProps) {
   const Heading = headingAs;
-  const headingId = id && title ? `${id}-heading` : undefined;
+  const headingId = id && heading ? `${id}-heading` : undefined;
 
   const content = (
     <>
-      {(eyebrow || title || description) && (
-        <header className="mb-8 sm:mb-12 max-w-2xl">
-          {eyebrow && (
-            <p className="mb-2 font-mono text-[14px] leading-5 tracking-[0.04em] text-muted">
-              {eyebrow}
+      {(kicker || heading || description) && (
+        <header className="mb-8 max-w-2xl md:mb-12">
+          {kicker && (
+            <p className="mb-2 font-mono text-[var(--text-sm)] leading-5 text-muted">
+              {kicker}
             </p>
           )}
-          {title && (
-            <Heading id={headingId} className="text-fg">
-              {title}
-            </Heading>
-          )}
+          {heading && <Heading id={headingId}>{heading}</Heading>}
           {description && (
-            <p className="mt-4 text-[16px] leading-[1.6] text-muted">
+            <p className="mt-4 text-[var(--text-base)] leading-[1.65] text-muted">
               {description}
             </p>
           )}
@@ -74,7 +57,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`${divider ? 'border-t border-border' : ''} ${SPACING_CLASSES[spacing]} ${className}`.trim()}
+      className={`${divider ? 'border-t border-border' : ''} py-[var(--section-py-mobile)] md:py-[var(--section-py-desktop)] ${className}`.trim()}
       {...rest}
     >
       {contained ? <Container>{content}</Container> : content}
