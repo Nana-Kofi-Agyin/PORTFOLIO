@@ -111,11 +111,11 @@ export const siteContent: SiteContent = {
     kicker: 'Contact',
     heading: 'Get in touch',
     lead: 'Email me directly or send a short message if you want to discuss a role or project.',
-    email: 'TODO: [add professional email address]',
+    email: 'malvinamoah059@gmail.com',
     github: 'https://github.com/Nana-Kofi-Agyin',
     linkedin: 'https://www.linkedin.com/in/nana-kofi-agyin',
     location: 'Accra, Ghana (GMT)',
-    replyTime: 'TODO: [add expected reply time, e.g. within 24 hours on weekdays]',
+    replyTime: 'every day',
   },
 
   footer: {
