@@ -102,7 +102,8 @@ export const siteContent: SiteContent = {
       issuer: 'Amazon Web Services (AWS)',
       issued: 'Oct 2026',
       validUntil: 'Oct 2029',
-      credentialUrl: 'TODO: [add AWS Credly verification URL if available]',
+      credentialUrl:
+        'https://www.credly.com/badges/8dee1b79-6342-49de-866e-e22ded8f6074/linked_in_profile',
     },
   ],
 
