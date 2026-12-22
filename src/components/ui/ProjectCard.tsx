@@ -55,7 +55,7 @@ export function ProjectCard({
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-bg transition-colors duration-[var(--duration-base)] ease-[var(--ease-standard)] hover:border-border-strong focus-within:border-accent focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-bg ${className}`.trim()}
+      className={`group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-bg transition-[border-color,transform] duration-[var(--duration-base)] ease-[var(--ease-standard)] hover:-translate-y-0.5 hover:border-border-strong motion-reduce:hover:translate-y-0 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-bg ${className}`.trim()}
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface">
         {caseStudyHref ? (

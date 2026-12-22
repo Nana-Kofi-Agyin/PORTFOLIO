@@ -76,7 +76,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const hasCode = Boolean(project.links.code && !isTodoValue(project.links.code));
 
   return (
-    <main id="main" className="py-12 md:py-16">
+    <main id="main" className="animate-enter py-12 md:py-16">
       <Container>
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-8 font-mono text-[var(--text-sm)] text-muted">

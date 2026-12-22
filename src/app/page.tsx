@@ -8,7 +8,7 @@ import { StackSection } from '@/components/sections/StackSection';
 
 export default function HomePage() {
   return (
-    <main id="main">
+    <main id="main" className="animate-enter">
       <Hero />
       <SelectedWork />
       <AboutSection />

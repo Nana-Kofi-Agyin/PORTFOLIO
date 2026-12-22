@@ -57,7 +57,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`${divider ? 'border-t border-border' : ''} py-[var(--section-py-mobile)] md:py-[var(--section-py-desktop)] ${className}`.trim()}
+      className={`scroll-mt-20 ${divider ? 'border-t border-border' : ''} py-[var(--section-py-mobile)] md:py-[var(--section-py-desktop)] ${className}`.trim()}
       {...rest}
     >
       {contained ? <Container>{content}</Container> : content}

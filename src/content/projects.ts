@@ -16,7 +16,27 @@ export const projects: readonly ProjectEntry[] = [
       code: 'TODO: [add public GitHub repository URL]',
     },
     screenshots: [
-      // TODO: [add 1 to 3 real 16:10 screenshots in public/projects/ to publish this card]
+      {
+        src: '/projects/change-impact-overview.jpg',
+        alt: 'Change Impact Predictor repository overview showing indexed files, commits, language tiers, and coupled file pairs',
+        width: 1264,
+        height: 632,
+        caption: 'Repository overview with language analysis tiers and most coupled file pairs',
+      },
+      {
+        src: '/projects/change-impact-analyze.jpg',
+        alt: 'Change Impact Predictor new analysis view with commit, base-head range, and diff input modes',
+        width: 1264,
+        height: 632,
+        caption: 'New Change Impact Analysis commit and diff selector',
+      },
+      {
+        src: '/projects/change-impact-repos.jpg',
+        alt: 'Change Impact Predictor repositories dashboard for registering and indexing Git repositories',
+        width: 1264,
+        height: 632,
+        caption: 'Repositories dashboard for registering and indexing Git repositories',
+      },
     ],
     caseStudy: {
       problem:
@@ -114,7 +134,27 @@ export const projects: readonly ProjectEntry[] = [
       code: 'https://github.com/Nana-Kofi-Agyin/Learning-Management-System',
     },
     screenshots: [
-      // TODO: [add 1 to 3 real 16:10 screenshots in public/projects/ to publish this card]
+      {
+        src: '/projects/mooc-home.jpg',
+        alt: 'MOOC Learning Platform landing page with Browse Courses and Create Free Account actions',
+        width: 1896,
+        height: 912,
+        caption: 'MOOC Platform home page in dark mode',
+      },
+      {
+        src: '/projects/mooc-login.jpg',
+        alt: 'MOOC Learning Platform login screen supporting Google OAuth and email authentication',
+        width: 1896,
+        height: 912,
+        caption: 'Learner and admin sign-in view with Google and email auth',
+      },
+      {
+        src: '/projects/mooc-signup.jpg',
+        alt: 'MOOC Learning Platform account registration form',
+        width: 1896,
+        height: 912,
+        caption: 'Account creation screen',
+      },
     ],
     caseStudy: {
       problem:
@@ -197,11 +237,9 @@ export const projects: readonly ProjectEntry[] = [
   },
 ];
 
-/** Only projects with at least one real screenshot and a real live link are published. */
+/** Only projects with at least one real screenshot are shown in Selected work. */
 export const isPublishedProject = (project: ProjectEntry): boolean =>
-  project.screenshots.length > 0 &&
-  project.links.live.length > 0 &&
-  !project.links.live.startsWith('TODO:');
+  project.screenshots.length > 0;
 
 export const publishedProjects = projects.filter(isPublishedProject);
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Loader2 } from 'lucide-react';
 import { siteContent } from '@/content';
 import { contactSchema, extractFieldErrors, type ContactFieldErrors } from '@/lib/contactSchema';
 import { Button, ContentNeeded, ExternalLink, isTodoValue, Section } from '@/components/ui';
@@ -240,7 +240,7 @@ export function ContactSection() {
               </Button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate aria-busy={sending} className="space-y-4">
               <FormField id="contact-name" label={formCopy.nameLabel} error={errors.name}>
                 <input
                   id="contact-name"
@@ -306,7 +306,13 @@ export function ContactSection() {
               </div>
 
               <Button type="submit" variant="primary" size="md" disabled={sending}>
-                {sending ? formCopy.submittingLabel : formCopy.submitLabel}
+                {sending && (
+                  <Loader2
+                    className="h-4 w-4 animate-spin motion-reduce:animate-none"
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{sending ? formCopy.submittingLabel : formCopy.submitLabel}</span>
               </Button>
 
               {submitError && (

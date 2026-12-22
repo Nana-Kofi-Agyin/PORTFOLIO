@@ -149,7 +149,7 @@ export function SiteHeader() {
           ref={menuPanelRef}
           id="mobile-menu"
           aria-label="Mobile"
-          className="border-t border-border bg-bg md:hidden"
+          className="animate-enter border-t border-border bg-bg md:hidden"
         >
           <Container className="py-4">
             <ul className="m-0 flex list-none flex-col gap-1 p-0 text-[var(--text-base)]">

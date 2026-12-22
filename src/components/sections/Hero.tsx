@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { Mail } from 'lucide-react';
 import { siGithub } from 'simple-icons';
 import { siteContent } from '@/content';
-import { Button, Container, ContentNeeded, isTodoValue } from '@/components/ui';
+import { Button, Container, isTodoValue } from '@/components/ui';
 
 /** Flip to true after placing a real portrait at public/portrait.jpg */
 const SHOW_PORTRAIT = false;
@@ -45,17 +45,16 @@ export function Hero() {
               {hero.subline}
             </p>
 
-            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[var(--text-sm)] leading-5 text-muted">
-              <span>{hero.location}</span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-2">
+            <div className="mt-4 flex flex-col items-start gap-y-1.5 font-mono text-[var(--text-sm)] leading-5 text-muted">
+              <p>{hero.location}</p>
+              <p className="inline-flex items-start gap-2">
                 <span
                   aria-hidden="true"
-                  className="inline-block h-2 w-2 shrink-0 rounded-full bg-accent"
+                  className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-accent"
                 />
-                <ContentNeeded value={hero.availabilityLine} />
-              </span>
-            </p>
+                <span>{hero.availabilityLine}</span>
+              </p>
+            </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <Button href="/#work" variant="primary" size="lg">

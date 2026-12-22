@@ -24,7 +24,7 @@ export default function CvPage() {
   const hasRealEmail = !isTodoValue(contact.email);
 
   return (
-    <main id="main" className="py-10 md:py-14 print:py-0">
+    <main id="main" className="animate-enter py-10 md:py-14 print:animate-none print:py-0">
       <Container className="max-w-3xl print:max-w-none print:px-0">
         {/* Screen-only actions */}
         <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">

@@ -1,7 +1,7 @@
 import type { SiteContent } from './types';
 
 const HERO_SUBLINE_OPTIONS = [
-  'I build full-stack web applications and APIs with TypeScript, React, Node.js, and PostgreSQL, and I hold the AWS Certified Cloud Practitioner certification.',
+  "I build full-stack web applications and APIs with TypeScript, React, Node.js and PostgreSQL. I'm now learning to build AI features with AI APIs and to create models. I hold the AWS Certified Cloud Practitioner certification.",
   'I build web applications, backend APIs, and data-backed tools with TypeScript, React, Node.js, and PostgreSQL, and I am an AWS Certified Cloud Practitioner.',
 ] as const;
 
@@ -21,7 +21,7 @@ export const siteContent: SiteContent = {
     sublineOptions: HERO_SUBLINE_OPTIONS,
     location: 'Accra, Ghana',
     availabilityLine:
-      'TODO: [state target roles, e.g. Available for internship, junior full-stack roles, or freelance from Month Year]',
+      'Open to remote and on-site junior roles and freelance work in frontend, full-stack and AI engineering',
   },
 
   about: {
